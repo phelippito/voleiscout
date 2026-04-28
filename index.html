@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0a0f1e" />
+  <title>VoleiScout</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===================== TELA: LOGIN ===================== -->
+<div id="screen-login" class="screen active">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="17" stroke="#4d8ef7" stroke-width="2"/>
+        <path d="M18 1 Q9 9 18 18 Q27 9 18 1" fill="#4d8ef7" opacity="0.8"/>
+        <path d="M1 18 Q9 9 18 18 Q9 27 1 18" fill="#4d8ef7" opacity="0.5"/>
+        <path d="M18 35 Q27 27 18 18 Q9 27 18 35" fill="#4d8ef7" opacity="0.3"/>
+      </svg>
+      <span>VoleiScout</span>
+    </div>
+    <h2>Bem-vindo</h2>
+    <p class="login-sub">Faça login para continuar</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="seu@email.com" />
+    </div>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="login-password" placeholder="••••••••" />
+    </div>
+    <button class="btn-primary" onclick="App.login()">Entrar</button>
+    <div id="login-error" class="login-error hidden"></div>
+    <p class="login-trial">Versão <strong>Trial</strong> — <a href="#" onclick="App.showScreen('screen-login')">Saiba mais sobre o Premium</a></p>
+  </div>
+</div>
+
+<!-- ===================== TELA: DASHBOARD ===================== -->
+<div id="screen-dashboard" class="screen">
+  <div class="app-header">
+    <div class="header-left">
+      <div class="app-logo">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" stroke="#4d8ef7" stroke-width="2"/>
+          <path d="M18 1 Q9 9 18 18 Q27 9 18 1" fill="#4d8ef7" opacity="0.8"/>
+          <path d="M1 18 Q9 9 18 18 Q9 27 1 18" fill="#4d8ef7" opacity="0.5"/>
+        </svg>
+        <span>VoleiScout</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="badge-trial">Trial</span>
+      <button class="btn-icon" onclick="App.logout()" title="Sair">⏻</button>
+    </div>
+  </div>
+
+  <div class="dashboard-body">
+    <div class="dashboard-welcome">
+      <h2>Olá, <span id="dash-user-name">Técnico</span> 👋</h2>
+      <p>Gerencie seus times e partidas</p>
+    </div>
+
+    <div class="dash-cards">
+      <div class="dash-card" onclick="App.showScreen('screen-teams')">
+        <div class="dash-card-icon">👥</div>
+        <div class="dash-card-info">
+          <div class="dash-card-title">Times</div>
+          <div class="dash-card-sub" id="dash-teams-count">0 cadastrados</div>
+        </div>
+        <div class="dash-card-arrow">›</div>
+      </div>
+      <div class="dash-card" onclick="App.showScreen('screen-match-setup')">
+        <div class="dash-card-icon">🏐</div>
+        <div class="dash-card-info">
+          <div class="dash-card-title">Nova Partida</div>
+          <div class="dash-card-sub">Iniciar scout ao vivo</div>
+        </div>
+        <div class="dash-card-arrow">›</div>
+      </div>
+      <div class="dash-card premium-card" onclick="App.showPremium()">
+        <div class="dash-card-icon">⭐</div>
+        <div class="dash-card-info">
+          <div class="dash-card-title">Seja Premium</div>
+          <div class="dash-card-sub">Relatórios, Data Volley e mais</div>
+        </div>
+        <div class="dash-card-arrow">›</div>
+      </div>
+    </div>
+
+    <div class="dash-section-title">Partidas recentes</div>
+    <div id="dash-matches-list">
+      <div class="empty-state">Nenhuma partida registrada ainda</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="App.showScreen('screen-dashboard')">
+      <span class="nav-icon">⌂</span><span class="nav-label">Início</span>
+    </button>
+    <button class="nav-btn" onclick="App.showScreen('screen-teams')">
+      <span class="nav-icon">👥</span><span class="nav-label">Times</span>
+    </button>
+    <button class="nav-btn" onclick="App.showScreen('screen-match-setup')">
+      <span class="nav-icon">🏐</span><span class="nav-label">Partida</span>
+    </button>
+    <button class="nav-btn" onclick="App.showPremium()">
+      <span class="nav-icon">⭐</span><span class="nav-label">Premium</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===================== TELA: TIMES ===================== -->
+<div id="screen-teams" class="screen">
+  <div class="app-header">
+    <button class="btn-back" onclick="App.showScreen('screen-dashboard')">‹</button>
+    <div class="header-title">Times</div>
+    <button class="btn-icon" onclick="App.showAddTeam()">＋</button>
+  </div>
+
+  <div class="screen-body">
+    <div id="teams-list">
+      <div class="empty-state">Nenhum time cadastrado.<br>Toque em + para adicionar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: ADICIONAR TIME ===================== -->
+<div id="modal-add-team" class="modal hidden">
+  <div class="modal-overlay" onclick="App.closeModal('modal-add-team')"></div>
+  <div class="modal-box">
+    <div class="modal-title">Novo Time</div>
+    <div class="form-group">
+      <label>Nome do Time</label>
+      <input type="text" id="team-name-input" placeholder="Ex: Grêmio Vôlei" />
+    </div>
+    <div class="form-group">
+      <label>Jogadores (um por linha: Número | Nome | Posição)</label>
+      <textarea id="team-players-input" rows="8" placeholder="1 | Lucas | Levantador&#10;4 | Rafael | Ponteiro&#10;5 | Felipe | Ponteiro&#10;3 | Carlos | Central&#10;8 | André | Central&#10;2 | Marcos | Oposto&#10;6 | Léo | Líbero"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="App.closeModal('modal-add-team')">Cancelar</button>
+      <button class="btn-primary" onclick="App.saveTeam()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TELA: CONFIGURAR PARTIDA ===================== -->
+<div id="screen-match-setup" class="screen">
+  <div class="app-header">
+    <button class="btn-back" onclick="App.showScreen('screen-dashboard')">‹</button>
+    <div class="header-title">Nova Partida</div>
+  </div>
+
+  <div class="screen-body">
+    <div class="form-group">
+      <label>Time da Casa</label>
+      <select id="setup-home-team">
+        <option value="">Selecione...</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Time Visitante</label>
+      <input type="text" id="setup-away-team" placeholder="Nome do adversário" />
+    </div>
+    <div class="form-group">
+      <label>Modo de Scout</label>
+      <select id="setup-mode">
+        <option value="simple">Simples (Trial)</option>
+        <option value="datavolley" disabled>Data Volley (Premium)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Selecione os 6 titulares (na ordem das posições 1-6)</label>
+      <div id="lineup-selector" class="lineup-selector"></div>
+    </div>
+    <div class="form-group">
+      <label>Banco de Reservas</label>
+      <div id="bench-selector" class="bench-selector"></div>
+    </div>
+    <button class="btn-primary btn-full" onclick="App.startMatch()">Iniciar Partida</button>
+  </div>
+</div>
+
+<!-- ===================== TELA: SCOUT AO VIVO ===================== -->
+<div id="screen-scout" class="screen landscape-only">
+
+  <!-- Header -->
+  <div class="scout-header">
+    <div class="scout-logo">
+      <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="17" stroke="#4d8ef7" stroke-width="2"/>
+        <path d="M18 1 Q9 9 18 18 Q27 9 18 1" fill="#4d8ef7" opacity="0.8"/>
+      </svg>
+      <span>VoleiScout</span>
+    </div>
+    <div class="scout-badges">
+      <span class="badge-live">● AO VIVO</span>
+      <span class="badge-set" id="scout-set-badge">SET 1</span>
+    </div>
+    <div class="scout-score">
+      <div class="scout-team-score">
+        <div class="scout-team-label" id="scout-home-label">TIME A</div>
+        <div class="scout-score-num" id="scout-home-score">0</div>
+        <div class="scout-sets-won" id="scout-home-sets">0 sets</div>
+      </div>
+      <div class="scout-score-sep">×</div>
+      <div class="scout-team-score">
+        <div class="scout-team-label" id="scout-away-label">TIME B</div>
+        <div class="scout-score-num" id="scout-away-score">0</div>
+        <div class="scout-sets-won" id="scout-away-sets">0 sets</div>
+      </div>
+    </div>
+    <div class="scout-counters">
+      <div class="scout-counter">
+        <span class="scout-counter-label">SUBS</span>
+        <span class="scout-counter-val" id="scout-subs-count">0/6</span>
+      </div>
+      <div class="scout-counter">
+        <span class="scout-counter-label">T.OUT</span>
+        <span class="scout-counter-val" id="scout-timeout-count">0/2</span>
+      </div>
+      <div class="scout-timeout-dots" id="scout-timeout-dots">
+        <div class="to-dot"></div>
+        <div class="to-dot"></div>
+      </div>
+      <button class="scout-btn-sm danger" onclick="App.registerTimeout()">TIME OUT</button>
+      <button class="scout-btn-sm undo" onclick="App.undoLastAction()">↩ DESFAZER</button>
+      <button class="scout-btn-sm end" onclick="App.endMatch()">■ FIM</button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="scout-body">
+
+    <!-- Coluna esquerda: Quadra + Banco -->
+    <div class="scout-left">
+      <div class="scout-court-row">
+
+        <!-- Quadra -->
+        <div class="scout-court-area">
+          <div class="scout-section-label">QUADRA — <span id="scout-court-team-label">TIME A</span></div>
+          <div class="scout-court">
+            <div class="scout-court-grid" id="court-grid">
+              <!-- gerado via JS -->
+            </div>
+            <div class="scout-court-actions">
+              <button class="scout-btn-action libero" onclick="App.swapLibero()">⇄ Líbero/Central</button>
+              <button class="scout-btn-action sub" onclick="App.openSubModal()">⇅ Substituição</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banco -->
+        <div class="scout-bench-area">
+          <div class="scout-section-label">BANCO DE RESERVAS</div>
+          <div class="scout-bench" id="bench-list">
+            <!-- gerado via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Placar manual -->
+      <div class="scout-score-controls">
+        <div class="score-control-group">
+          <div class="score-control-label" id="score-home-label-ctrl">TIME A</div>
+          <div class="score-control-btns">
+            <button class="btn-score-minus" onclick="App.adjustScore('home', -1)">−</button>
+            <button class="btn-score-plus" onclick="App.adjustScore('home', 1)">＋ Ponto</button>
+          </div>
+        </div>
+        <div class="score-set-info">
+          <button class="btn-next-set" onclick="App.nextSet()">Próximo Set ›</button>
+        </div>
+        <div class="score-control-group">
+          <div class="score-control-label" id="score-away-label-ctrl">TIME B</div>
+          <div class="score-control-btns">
+            <button class="btn-score-minus" onclick="App.adjustScore('away', -1)">−</button>
+            <button class="btn-score-plus away" onclick="App.adjustScore('away', 1)">＋ Ponto</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna central: Fundamentos + Qualidade -->
+    <div class="scout-center">
+      <div class="scout-selected-player" id="scout-selected-player">
+        <div class="selected-player-num" id="sel-player-num">–</div>
+        <div class="selected-player-info">
+          <div class="selected-player-name" id="sel-player-name">Selecione um jogador</div>
+          <div class="selected-player-role" id="sel-player-role">–</div>
+        </div>
+      </div>
+
+      <div class="scout-section-label">FUNDAMENTO</div>
+      <div class="scout-actions-grid">
+        <button class="scout-action-btn" data-action="Saque" onclick="App.selectAction(this)">Saque</button>
+        <button class="scout-action-btn" data-action="Recepção" onclick="App.selectAction(this)">Recepção</button>
+        <button class="scout-action-btn" data-action="Ataque" onclick="App.selectAction(this)">Ataque</button>
+        <button class="scout-action-btn" data-action="Bloqueio" onclick="App.selectAction(this)">Bloqueio</button>
+        <button class="scout-action-btn" data-action="Defesa" onclick="App.selectAction(this)">Defesa</button>
+        <button class="scout-action-btn" data-action="Erro" onclick="App.selectAction(this)">Erro</button>
+      </div>
+
+      <div class="scout-section-label" style="margin-top:10px;">QUALIDADE</div>
+      <div class="scout-quality-grid">
+        <button class="scout-qual-btn pos" onclick="App.registerAction('Positivo')">
+          <span class="qual-icon">✓</span>
+          <span class="qual-label">Positivo</span>
+        </button>
+        <button class="scout-qual-btn neu" onclick="App.registerAction('Neutro')">
+          <span class="qual-icon">–</span>
+          <span class="qual-label">Neutro</span>
+        </button>
+        <button class="scout-qual-btn neg" onclick="App.registerAction('Erro')">
+          <span class="qual-icon">✕</span>
+          <span class="qual-label">Erro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Feed lateral -->
+    <div class="scout-right">
+      <div class="scout-right-header">
+        <div class="scout-section-label" style="margin:0;">ÚLTIMAS AÇÕES</div>
+      </div>
+      <div class="scout-feed" id="scout-feed">
+        <div class="empty-state small">Nenhuma ação registrada</div>
+      </div>
+      <div class="scout-premium-bar">
+        <span class="scout-premium-text">✦ Trial</span>
+        <button class="scout-premium-btn" onclick="App.showPremium()">Seja Premium</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== MODAL: SUBSTITUIÇÃO ===================== -->
+<div id="modal-sub" class="modal hidden">
+  <div class="modal-overlay" onclick="App.closeModal('modal-sub')"></div>
+  <div class="modal-box">
+    <div class="modal-title">Substituição</div>
+    <div class="sub-step" id="sub-step-1">
+      <p class="sub-instruction">Selecione o jogador que vai <strong>SAIR</strong>:</p>
+      <div id="sub-out-list" class="sub-player-list"></div>
+    </div>
+    <div class="sub-step hidden" id="sub-step-2">
+      <p class="sub-instruction">Selecione o jogador que vai <strong>ENTRAR</strong>:</p>
+      <div id="sub-in-list" class="sub-player-list"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="App.closeModal('modal-sub')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: PREMIUM ===================== -->
+<div id="modal-premium" class="modal hidden">
+  <div class="modal-overlay" onclick="App.closeModal('modal-premium')"></div>
+  <div class="modal-box premium-modal">
+    <div class="premium-header">
+      <span class="premium-star">⭐</span>
+      <div class="modal-title">VoleiScout Premium</div>
+    </div>
+    <ul class="premium-features">
+      <li>✅ Scout modo Data Volley (6 níveis)</li>
+      <li>✅ Times ilimitados</li>
+      <li>✅ Histórico completo de partidas</li>
+      <li>✅ Dashboard com gráficos por jogador</li>
+      <li>✅ Relatório PDF pós-jogo</li>
+      <li>✅ Exportação de dados</li>
+    </ul>
+    <p class="premium-contact">Entre em contato para ativar sua licença Premium:</p>
+    <button class="btn-primary" onclick="window.open('https://wa.me/55SEUNUMERO','_blank')">📲 Falar no WhatsApp</button>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="App.closeModal('modal-premium')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
