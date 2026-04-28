@@ -1,0 +1,178 @@
+﻿Diagnose log at 2026-04-28T11:05:01Z
+
+AppPath: C:\Program Files\Git\mingw64\bin\git-credential-manager.exe
+InstallDir: C:\Program Files\Git\mingw64\bin\
+Version: 2.7.3+5fa7116896c82164996a609accd1c5ad90fe730a
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 10.0 (build 26200)
+Reading environment variables... OK
+ Variables:
+SystemDrive=C:
+ProgramFiles(x86)=C:\Program Files (x86)
+MSYSTEM=MINGW64
+ProgramW6432=C:\Program Files
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 186 Stepping 3, GenuineIntel
+TMP=C:\Users\NATHAN~1.NAR\AppData\Local\Temp
+PROCESSOR_ARCHITECTURE=AMD64
+Path=C:/Program Files/Git/mingw64/libexec/git-core;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\nathan.nardelli\bin;c:\Users\nathan.nardelli\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\nathan.nardelli\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\Users\nathan.nardelli\AppData\Local\Programs\Microsoft VS Code;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\Java\jdk-23\bin;C:\Program Files\Git\cmd;C:\Users\nathan.nardelli\AppData\Local\Microsoft\WindowsApps;C:\Users\nathan.nardelli\AppData\Local\Programs\Microsoft VS Code\bin;
+CLAUDE_CODE_SSE_PORT=31067
+PROCESSOR_REVISION=ba03
+TEMP=C:\Users\NATHAN~1.NAR\AppData\Local\Temp
+USERPROFILE=C:\Users\nathan.nardelli
+LOGONSERVER=\\TIO-TI-DC01
+TERM=xterm-256color
+USERNAME=nathan.nardelli
+SystemRoot=C:\WINDOWS
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_18676_CUKIPFJTUDMMONNN
+GIT_EXEC_PATH=C:/Program Files/Git/mingw64/libexec/git-core
+PLINK_PROTOCOL=ssh
+USERDNSDOMAIN=REDEUNIFIQUE.COM.BR
+OneDrive=C:\Users\nathan.nardelli\OneDrive - Unifique Telecomunicações S.A
+USERDOMAIN_ROAMINGPROFILE=REDEUNIFIQUE
+CommonProgramFiles=C:\Program Files\Common Files
+ZES_ENABLE_SYSMAN=1
+VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
+PROCESSOR_LEVEL=6
+PYTHON_BASIC_REPL=1
+ProgramData=C:\ProgramData
+LANG=en_US.UTF-8
+HOMEPATH=\Users\nathan.nardelli
+COMPUTERNAME=UNI-6QKJL34
+PYTHONSTARTUP=c:\Users\nathan.nardelli\AppData\Roaming\Code\User\workspaceStorage\5bd6bcb8412645bccfc2cbdc2ed44474\ms-python.python\pythonrc.py
+VSCODE_INJECTION=1
+ALLUSERSPROFILE=C:\ProgramData
+CommonProgramW6432=C:\Program Files\Common Files
+OneDriveCommercial=C:\Users\nathan.nardelli\OneDrive - Unifique Telecomunicações S.A
+PT8HOME=C:\Program Files\Cisco Packet Tracer 8.2.2
+SESSIONNAME=Console
+DriverData=C:\Windows\System32\Drivers\DriverData
+HOMEDRIVE=C:
+windir=C:\WINDOWS
+GIT_TRACE2_PARENT_SID=cb8b7fa0-d07f-456a-a1b8-1d42036c53ff
+NUMBER_OF_PROCESSORS=12
+OS=Windows_NT
+ProgramFiles=C:\Program Files
+ComSpec=C:\WINDOWS\system32\cmd.exe
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL
+HOME=C:\Users\nathan.nardelli
+JAVA_HOME=C:\Program Files\Java\jdk-23
+PSModulePath=C:\Users\nathan.nardelli\OneDrive - Unifique Telecomunicações S.A\Documentos\WindowsPowerShell\Modules;C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+TMPDIR=C:\Users\NATHAN~1.NAR\AppData\Local\Temp
+APPDATA=C:\Users\nathan.nardelli\AppData\Roaming
+USERDOMAIN=REDEUNIFIQUE
+EFC_12824_1592913036=1
+LOCALAPPDATA=C:\Users\nathan.nardelli\AppData\Local
+TERM_PROGRAM_VERSION=1.109.5
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+COLORTERM=truecolor
+PUBLIC=C:\Users\Public
+TERM_PROGRAM=vscode
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\Users\nathan.nardelli\AppData\Local\Temp\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\Users\nathan.nardelli\AppData\Local\Temp\6e944c57a5e9acfaa421684e'... OK
+Reading from temporary file 'C:\Users\nathan.nardelli\AppData\Local\Temp\6e944c57a5e9acfaa421684e'... OK
+Deleting temporary file 'C:\Users\nathan.nardelli\AppData\Local\Temp\6e944c57a5e9acfaa421684e'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\nathan.nardelli
+UserDataDirectoryPath: C:\Users\nathan.nardelli\.gcm
+GetCurrentDirectory(): C:\Users\nathan.nardelli\OneDrive - Unifique Telecomunicações S.A\Área de Trabalho\voleiscout
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com...Sending HEAD request to https://example.com... OK
+ OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:61963/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.54.0.windows.1'
+Locating current repository...Not inside a Git repository.
+ OK
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Program Files/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig	http.sslbackend=schannel
+file:C:/Program Files/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig	core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig	core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
+file:C:/Program Files/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/nathan.nardelli/.gitconfig	core.editor="C:\Users\nathan.nardelli\AppData\Local\Programs\Microsoft VS Code\bin\code" --wait
+file:C:/Users/nathan.nardelli/.gitconfig	user.name=Nathan
+file:C:/Users/nathan.nardelli/.gitconfig	user.email=nathanardelli@gmail.com
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Flow type is: Auto
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\nathan.nardelli\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\nathan.nardelli\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: True
+Exception: None
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint... OK
+
