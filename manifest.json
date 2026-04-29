@@ -1,0 +1,22 @@
+{
+    "name": "VoleiScout",
+    "short_name": "VoleiScout",
+    "description": "Scout de vôlei ao vivo",
+    "start_url": "/",
+    "display": "fullscreen",
+    "orientation": "landscape",
+    "background_color": "#0a0f1e",
+    "theme_color": "#0a0f1e",
+    "icons": [
+      {
+        "src": "https://via.placeholder.com/192x192/0d2a5e/4d8ef7?text=VS",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "https://via.placeholder.com/512x512/0d2a5e/4d8ef7?text=VS",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  }
